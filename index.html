@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celia's Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bly.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#">Celia's Gallery</a>
+  <nav>
+    <a href="#" data-nav="home">Paintings</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#ledger" data-nav="ledger">Ledger</a>
+  </nav>
+</header>
+<p class="preview-note">New works are on the way. The painting shown here is a placeholder.</p>
+
+<main id="view"><p class="loading">Loading paintings…</p></main>
+
+<section id="upload-view" class="upload" hidden>
+  <form id="up-form" class="up-card" novalidate>
+    <p class="up-test">Test only. Nothing is sent or saved: the painting shows up on this phone until you refresh. The real version will ask for a passcode and save to the website.</p>
+    <h1>Add a painting</h1>
+    <label class="up-pick" id="up-pick">
+      <input type="file" id="up-photo" accept="image/*">
+      <img id="up-preview" alt="">
+      <span>Tap to pick a photo</span>
+    </label>
+    <label class="field">Title<input type="text" id="up-title" placeholder="e.g. Snow on Grouse"></label>
+    <div class="up-row">
+      <label class="field">When<input type="month" id="up-date"></label>
+      <label class="field">Price (CAD)<input type="number" id="up-price" inputmode="numeric" min="0" placeholder="120"></label>
+    </div>
+    <div class="up-row">
+      <label class="field">Medium<select id="up-medium"><option>Pencil on paper</option><option>Watercolour</option><option>Oil on canvas</option><option>Other</option></select></label>
+      <label class="field">Size<input type="text" id="up-size" placeholder="40 × 30 cm"></label>
+    </div>
+    <label class="toggle"><input type="checkbox" id="up-sold"> <span>Already sold</span></label>
+    <fieldset class="up-place">
+      <legend>Where should it go?</legend>
+      <label><input type="radio" name="place" id="up-time" value="time" checked> By time</label>
+      <label><input type="radio" name="place" id="up-series" value="series"> In a series</label>
+    </fieldset>
+    <label class="field" id="up-series-box">Series name<input type="text" id="up-series-name" placeholder="e.g. Rainy days"></label>
+    <label class="field">Background<textarea id="up-bg" rows="3" placeholder="Where and when you painted it"></textarea></label>
+    <label class="field">The story<textarea id="up-story" rows="4" placeholder="What you were thinking about"></textarea></label>
+    <p class="up-msg" id="up-msg" aria-live="polite"></p>
+    <button type="submit" class="btn up-go">Add to gallery</button>
+    <a class="up-back" href="#">Back to the gallery</a>
+  </form>
+</section>
+
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lb-inner" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+    <figure class="lb-art"><img id="lb-img" alt=""></figure>
+    <aside class="lb-label">
+      <p class="lb-date" id="lb-date"></p>
+      <h2 id="lb-title"></h2>
+      <p class="lb-meta" id="lb-meta"></p>
+      <p class="lb-price" id="lb-price"></p>
+      <h3>Background</h3>
+      <p id="lb-bg"></p>
+      <h3>The story</h3>
+      <p id="lb-story"></p>
+      <div id="lb-action"></div>
+      <div class="lb-nav">
+        <button id="lb-prev">← Earlier</button>
+        <button id="lb-next">Later →</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="buy" class="buy" hidden>
+  <form class="buy-card" id="buy-form" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <button type="button" class="lb-close" id="buy-close" aria-label="Close">×</button>
+    <h2 id="buy-title">Donate to buy</h2>
+    <p class="buy-for" id="buy-for"></p>
+    <ol class="steps">
+      <li>
+        <strong>Choose how your name appears on our public ledger.</strong>
+        <span class="small">The amount and date are always shown.</span>
+        <div class="choices">
+          <label><input type="radio" name="show" id="show-full" value="full" checked> Full name</label>
+          <label><input type="radio" name="show" id="show-initials" value="initials"> Initials only</label>
+          <label><input type="radio" name="show" id="show-anon" value="anon"> Anonymous</label>
+        </div>
+        <label class="field">Your name<input type="text" id="buy-name" autocomplete="name" placeholder="e.g. Jordan Lee"></label>
+        <p class="small">It will show as: <b id="buy-preview">Anonymous</b></p>
+      </li>
+      <li>
+        <strong>Donate the amount to BC Children's Hospital Foundation.</strong>
+        <span class="small" id="donate-link-wrap">The donation link will be added here before the site goes live.</span>
+      </li>
+      <li>
+        <strong>Send us your receipt and this note.</strong>
+        <span class="small">Email: <span id="contact-email">to be added</span>. We'll ship or hand-deliver the painting once the receipt arrives.</span>
+        <pre class="note-box" id="buy-note"></pre>
+        <button type="button" class="btn-ghost" id="buy-copy">Copy this note</button>
+      </li>
+    </ol>
+    <p class="small">Prefer cash? Pay us in person and the family donates it for you, then posts the receipt on the ledger.</p>
+  </form>
+</div>
+
+<footer class="foot">
+  <p class="foot-name">Celia's Gallery</p>
+  <p>Every painting is sold by donation. 100% goes to BC Children's Hospital Foundation.</p>
+  <p class="small">Vancouver, British Columbia</p>
+</footer>
+
+<div class="petals" aria-hidden="true"><i style="--l:4%;--x:60px;--t:13s;--d:-2s;--w:12px"></i><i style="--l:14%;--x:-40px;--t:17s;--d:-9s;--w:9px"></i><i style="--l:23%;--x:80px;--t:15s;--d:-5s;--w:14px"></i><i style="--l:33%;--x:-70px;--t:19s;--d:-13s;--w:10px"></i><i style="--l:42%;--x:50px;--t:14s;--d:-1s;--w:11px"></i><i style="--l:51%;--x:-50px;--t:16s;--d:-7s;--w:13px"></i><i style="--l:60%;--x:90px;--t:18s;--d:-11s;--w:9px"></i><i style="--l:68%;--x:-80px;--t:13s;--d:-4s;--w:12px"></i><i style="--l:76%;--x:40px;--t:20s;--d:-15s;--w:15px"></i><i style="--l:84%;--x:-60px;--t:15s;--d:-8s;--w:10px"></i><i style="--l:92%;--x:-90px;--t:17s;--d:-3s;--w:12px"></i><i style="--l:9%;--x:70px;--t:21s;--d:-17s;--w:8px"></i><i style="--l:47%;--x:-30px;--t:22s;--d:-19s;--w:8px"></i><i style="--l:72%;--x:60px;--t:12s;--d:-10s;--w:11px"></i></div>
+<div id="drop" class="drop" aria-hidden="true">
+  <svg viewBox="0 0 30 30" width="30" height="30"><g transform="translate(-9 3) rotate(-45 12 0)"><path d="M12 0C12 0 4 12 4 22A8 8 0 0 0 20 22C20 12 12 0 12 0Z"/></g></svg>
+</div>
+
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

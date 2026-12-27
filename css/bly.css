@@ -1,0 +1,83 @@
+/* Lake blue + goose yellow + mint: sun on the snow, shallow lake water. */
+:root{--blue:#3F98D7;--deep:#0F4C64;--ink:#0F3A4D;--soft:#3f6577;--yellow:#FEEE98;--mint:#9AE4D0;--line:#cfe6ea;--dot:#0192E1}
+body{background:
+  radial-gradient(ellipse 70% 22% at 88% 18%,rgba(254,238,152,.55),transparent 70%),
+  radial-gradient(ellipse 75% 24% at 10% 46%,rgba(154,228,208,.45),transparent 70%),
+  radial-gradient(ellipse 70% 22% at 92% 74%,rgba(63,152,215,.28),transparent 70%),
+  linear-gradient(180deg,#f3fbff 0,#fffde9 22%,#ecfbf6 48%,#d8f0f2 72%,#bfe3f3 100%)}
+body::before{background:radial-gradient(40% 30% at 20% 30%,rgba(254,238,152,.45),transparent 70%),radial-gradient(35% 28% at 80% 60%,rgba(154,228,208,.42),transparent 70%),radial-gradient(30% 25% at 50% 90%,rgba(63,152,215,.25),transparent 70%)}
+
+/* hero: blue sky, sun on the snow, mint shallows */
+.hero{background:
+  radial-gradient(ellipse 45% 35% at 78% 30%,rgba(254,238,152,.85),transparent 70%),
+  linear-gradient(180deg,#0192E1 0%,#3F98D7 40%,#92D2D5 70%,#E0F7A5 100%)!important;color:#fff}
+.name{color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(15,76,100,.25),0 10px 40px rgba(254,238,152,.7)}
+.tag,.tag-sub,.scroll-hint{color:#fff;text-shadow:0 1px 8px rgba(15,76,100,.35)}
+.tag-sub b{color:#FEEE98}
+.mountains .far{fill:#7cc0e6}
+.mountains .mid{fill:#3F98D7}
+.mountains .near{fill:#0F4C64}
+.mountains .snow{fill:#ffffff}
+#lake-g stop:nth-child(1){stop-color:#9AE4D0}
+#lake-g stop:nth-child(2){stop-color:#92D2D5}
+#lake-g stop:nth-child(3){stop-color:#3F98D7}
+.mountains .glow{fill:#FEEE98}
+.mountains .ripple-line{stroke:#ffffff}
+
+.bar{background:color-mix(in srgb,#ffffff 86%,transparent)}
+.logo{color:var(--deep)}
+nav a[aria-current=page]{color:var(--deep);background:rgba(154,228,208,.45)}
+.preview-note{background:rgba(254,238,152,.45)}
+
+/* accents */
+.lb-date,.strip-cap .lb-date{color:#0192E1}
+.year h2,.all{color:var(--deep)}
+.price,.sl-price b,.lb-price b{color:var(--deep)}
+.dots i{background:rgba(15,76,100,.2)}
+.dots i.on{background:linear-gradient(90deg,#3F98D7,#9AE4D0)}
+.years button[aria-pressed]{color:var(--deep);background:#FEEE98}
+.btn{background:linear-gradient(90deg,#0192E1,#3F98D7 50%,#5cc6c0);color:#fff;box-shadow:0 10px 24px -12px rgba(1,146,225,.8)}
+.btn:hover{filter:brightness(1.06)}
+.series{color:var(--deep);background:#FEEE98}
+.frame::after{border-color:rgba(154,228,208,.95)}
+.howto li::before{color:#0192E1}
+.fig{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(154,228,208,.35))}
+.fig:first-child{background:linear-gradient(145deg,#FEEE98,#E0F7A5)}
+.fig b{color:var(--deep)}
+
+/* slides: three gradient layouts */
+.l0{background:linear-gradient(180deg,transparent,#fffbe0 25%,#eafbf5 75%,transparent)}
+.l1{background:radial-gradient(ellipse 55% 45% at 85% 100%,rgba(254,238,152,.7),transparent 70%),linear-gradient(160deg,#0192E1,#3F98D7 55%,#92D2D5)!important;color:#fff}
+.l1 .sl-words .meta,.l1 .sl-price,.l1 .sl-words p{color:#eefaff}
+.l1 .sl-price b{color:#FEEE98}
+.l1 .sl-words .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}
+.l1 .lb-date{color:#FEEE98}
+.l2{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#E0F7A5,#9AE4D0 55%,#92D2D5)}
+.l2 .sl-words .meta,.l2 .sl-price{color:var(--soft)}
+
+/* footer: lake shallows into deep water */
+.foot{background:linear-gradient(180deg,#9AE4D0,#3F98D7 50%,#0F4C64)!important;color:#fff}
+.foot .small,.foot p{color:#effaff}
+.foot-name{color:#fff}
+
+/* flowing light: yellow and mint glows drift slowly over the hero and each slide */
+.hero::before,.sl::before{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;
+  background:radial-gradient(30% 22% at 25% 35%,rgba(254,238,152,.55),transparent 70%),radial-gradient(28% 20% at 75% 62%,rgba(154,228,208,.5),transparent 70%),radial-gradient(26% 18% at 55% 15%,rgba(255,255,255,.35),transparent 70%);
+  animation:glowflow 6s ease-in-out infinite alternate}
+.sl::before{animation-duration:7s;opacity:.85}
+@keyframes glowflow{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10%,-7%) rotate(12deg)}100%{transform:translate(-10%,7%) rotate(-10deg)}}
+.sl:nth-child(odd)::before{animation-direction:alternate-reverse}
+.sl{overflow:hidden}
+.hero>div,.sl-in{position:relative;z-index:1}
+.mountains{z-index:1}
+
+/* cherry blossom petals drifting over the whole site */
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+.petals i{position:absolute;top:0;left:calc(var(--l) * 1.8 - 80vh);width:var(--w,12px);height:calc(var(--w,12px)*.78);border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ffe3ec,#f6a9c1);opacity:.85;box-shadow:0 1px 2px rgba(214,110,150,.18);animation:petal calc(var(--t,14s)*1.6) linear calc(var(--d,0s)*1.6) infinite}
+.petals i:nth-child(even){background:linear-gradient(135deg,#ffffff,#f7eef1);box-shadow:0 1px 3px rgba(180,140,160,.3)}
+@keyframes petal{0%{transform:translate(0,-8vh) rotate(0)}25%{transform:translate(calc(22vh + var(--x)*.5),22vh) rotate(100deg)}50%{transform:translate(calc(45vh + var(--x)*.8),50vh) rotate(190deg)}75%{transform:translate(calc(68vh + var(--x)*.3),80vh) rotate(280deg)}100%{transform:translate(90vh,110vh) rotate(380deg)}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
+
+.drop path{fill:#3F98D7;stroke:#FEEE98}
+.up-test{background:#fffbe0}
+.up-pick{background:#f1fcf8;color:var(--deep)}
