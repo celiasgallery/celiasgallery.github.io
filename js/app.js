@@ -41,7 +41,7 @@
         <div>
           <h1 class="name">Celia's Gallery</h1>
           <p class="tag">Paintings of the West Coast, in pencil, watercolour and oil</p>
-          <p class="tag-sub">Every painting is sold by donation to <b>BC Children's Hospital</b>.</p>
+          <p class="tag-sub">80% of every sale goes to <b>BC Children's Hospital</b>.</p>
           <p class="scroll-hint">the collection <span>↓</span></p>
         </div>
         ${mountains}
@@ -70,7 +70,7 @@
   }
 
   function slide(p, i) {
-    const right = p.status === "sold" ? `<span class="sold">Sold</span>` : `Suggested donation <b>${esc(money(p.price))}</b>`;
+    const right = p.status === "sold" ? `<span class="sold">Sold</span>` : `Price <b>${esc(money(p.price))}</b>`;
     return `<article class="sl l${i % 3}">
       <div class="sl-in">
         <a class="sl-art card" href="#p-${esc(p.id)}" data-art><div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div></div></a>
@@ -119,15 +119,15 @@
       <p>Celia is still a student. Most of these works were painted after school and on weekends.</p>
       <p class="small">Sample text. Celia can rewrite this in her own words.</p>
       <h2>Why BC Children's Hospital</h2>
-      <p>Every painting is sold by donation, and all of it goes to BC Children's Hospital Foundation. Nothing is kept for costs: the family pays for frames and shipping.</p>
+      <p>80% of every sale goes to BC Children's Hospital Foundation. The other 20% pays for art materials and shipping, so Celia can keep painting.</p>
       <h2>How to buy a painting</h2>
       <ol class="howto">
-        <li>Pick a painting and press <b>Donate to buy</b>.</li>
+        <li>Pick a painting and press <b>Buy this painting</b>.</li>
         <li>Choose how your name appears on the ledger: full name, initials, or anonymous. The amount and date are always public.</li>
-        <li>Donate the painting's amount to BC Children's Hospital Foundation and send us the receipt.</li>
-        <li>We ship or hand-deliver the painting, and add your donation to the ledger. Sold paintings stay on the site with a small blue dot.</li>
+        <li>Contact us to arrange payment.</li>
+        <li>We donate 80% to BC Children's Hospital Foundation, post the receipt on the ledger, and ship or hand-deliver the painting. Sold paintings stay on the site with a small blue dot.</li>
       </ol>
-      <p>Prefer cash? That's fine too. The family donates it on your behalf and posts the receipt on the ledger.</p>
+      <p>Paying in cash is fine too. Contact us to arrange it.</p>
     </article>`;
   }
 
@@ -146,6 +146,7 @@
         <div class="fig"><b>${paintings.length - sold}</b><span>still looking for a home</span></div>
       </div>
       <h2>Donations</h2>
+      <p>Each row is the 80% share of a sale, donated to BC Children's Hospital Foundation.</p>
       <table class="stack">
         <thead><tr><th>Date</th><th>Painting</th><th>Donor</th><th>How</th><th class="num">Amount</th><th>Receipt</th></tr></thead>
         <tbody>${ledger.donations.slice().sort((a, b) => b.date.localeCompare(a.date)).map(d => `<tr>
@@ -153,7 +154,7 @@
           <td class="num">${esc(money(d.amount))}</td><td>${d.receipt ? '<span class="tick">✓ posted</span>' : "waiting"}</td></tr>`).join("")}</tbody>
       </table>
       <h2>Costs</h2>
-      <p>Frames and shipping are paid by the family, so they never come out of the donations. They're listed here so the numbers add up.</p>
+      <p>Art materials, frames and shipping come out of the 20% kept from each sale. They're listed here so the numbers add up.</p>
       <table class="stack">
         <thead><tr><th>Date</th><th>What</th><th>Paid by</th><th class="num">Amount</th></tr></thead>
         <tbody>${ledger.costs.map(c => `<tr><td>${esc(day(c.date))}</td><td>${esc(c.item)}</td><td>${esc(c.paidBy)}</td><td class="num">${esc(money(c.amount))}</td></tr>`).join("")}</tbody>
@@ -177,10 +178,10 @@
     $("lb-date").textContent = when(p.date);
     $("lb-title").textContent = p.title;
     $("lb-meta").textContent = [p.medium, p.size].filter(Boolean).join(" · ");
-    $("lb-price").innerHTML = p.status === "sold" ? `<span class="sold">Sold · thank you for helping</span>` : `Suggested donation <b>${esc(money(p.price))}</b>`;
+    $("lb-price").innerHTML = p.status === "sold" ? `<span class="sold">Sold · thank you for helping</span>` : `Price <b>${esc(money(p.price))}</b>`;
     $("lb-bg").textContent = p.background;
     $("lb-story").textContent = p.story;
-    $("lb-action").innerHTML = p.status === "sold" ? "" : `<button class="btn" id="buy-open">Donate to buy</button>`;
+    $("lb-action").innerHTML = p.status === "sold" ? "" : `<button class="btn" id="buy-open">Buy this painting</button>`;
     $("lb-prev").disabled = i === 0; $("lb-next").disabled = i === paintings.length - 1;
     $("lightbox").hidden = false;
     document.body.style.overflow = "hidden";
@@ -220,7 +221,7 @@
     const mode = $("show-initials").checked ? "initials" : $("show-anon").checked ? "anon" : "full";
     const shown = mode === "anon" || !name ? "Anonymous" : mode === "initials" ? initials(name) : name;
     $("buy-preview").textContent = shown;
-    $("buy-note").textContent = `Hi Celia, I donated ${money(p.price)} to BC Children's Hospital Foundation for "${p.title}". My receipt is attached.\nName on the ledger: ${shown}\nName for delivery: ${name || "(your name)"}`;
+    $("buy-note").textContent = `Hi Celia, I'd like to buy "${p.title}" (${money(p.price)}). How can I pay?\nName on the ledger: ${shown}\nName for delivery: ${name || "(your name)"}`;
   }
   function openBuy() {
     const p = paintings[current]; if (!p) return;

@@ -81,12 +81,12 @@
 <div id="buy" class="buy" hidden>
   <form class="buy-card" id="buy-form" role="dialog" aria-modal="true" aria-labelledby="buy-title">
     <button type="button" class="lb-close" id="buy-close" aria-label="Close">×</button>
-    <h2 id="buy-title">Donate to buy</h2>
+    <h2 id="buy-title">Buy this painting</h2>
     <p class="buy-for" id="buy-for"></p>
     <ol class="steps">
       <li>
         <strong>Choose how your name appears on our public ledger.</strong>
-        <span class="small">The amount and date are always shown.</span>
+        <span class="small">The donated amount and date are always shown.</span>
         <div class="choices">
           <label><input type="radio" name="show" id="show-full" value="full" checked> Full name</label>
           <label><input type="radio" name="show" id="show-initials" value="initials"> Initials only</label>
@@ -96,23 +96,24 @@
         <p class="small">It will show as: <b id="buy-preview">Anonymous</b></p>
       </li>
       <li>
-        <strong>Donate the amount to BC Children's Hospital Foundation.</strong>
-        <span class="small" id="donate-link-wrap">The donation link will be added here before the site goes live.</span>
-      </li>
-      <li>
-        <strong>Send us your receipt and this note.</strong>
-        <span class="small">Email: <span id="contact-email">to be added</span>. We'll ship or hand-deliver the painting once the receipt arrives.</span>
+        <strong>Contact us to arrange payment, and include this note.</strong>
+        <span class="small">Email: <span id="contact-email">to be added</span></span>
+        <span class="small" id="donate-link-wrap"></span>
         <pre class="note-box" id="buy-note"></pre>
         <button type="button" class="btn-ghost" id="buy-copy">Copy this note</button>
       </li>
+      <li>
+        <strong>We donate 80% to BC Children's Hospital Foundation.</strong>
+        <span class="small">The receipt goes on the ledger, and we ship or hand-deliver the painting. The other 20% pays for art materials and shipping.</span>
+      </li>
     </ol>
-    <p class="small">Prefer cash? Pay us in person and the family donates it for you, then posts the receipt on the ledger.</p>
+    <p class="small">Paying in cash is fine too. Contact us to arrange it.</p>
   </form>
 </div>
 
 <footer class="foot">
   <p class="foot-name">Celia's Gallery</p>
-  <p>Every painting is sold by donation. 100% goes to BC Children's Hospital Foundation.</p>
+  <p>80% of every sale goes to BC Children's Hospital Foundation. The rest pays for art materials and shipping.</p>
   <p class="small">Vancouver, British Columbia</p>
 </footer>
 
