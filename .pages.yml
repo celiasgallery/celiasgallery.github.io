@@ -1,0 +1,106 @@
+# Editor for Celia's Gallery (Pages CMS: sign in with GitHub at app.pagescms.org)
+media:
+  input: images
+  output: images
+
+content:
+  - name: paintings
+    label: Paintings
+    type: file
+    path: data/paintings.json
+    list: true
+    fields:
+      - name: id
+        label: Short ID (no spaces, e.g. snow-on-grouse)
+        type: string
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: date
+        label: When (YYYY-MM, e.g. 2026-12)
+        type: string
+        required: true
+      - name: medium
+        label: Medium
+        type: select
+        options:
+          values: [Pencil on paper, Watercolour, Oil on canvas, Other]
+      - name: size
+        label: Size
+        type: string
+      - name: price
+        label: Price (CAD)
+        type: number
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: [available, sold]
+      - name: placement
+        label: Where it goes
+        type: select
+        options:
+          values: [time, series]
+      - name: series
+        label: Series name (only if "series")
+        type: string
+      - name: background
+        label: Background
+        type: text
+      - name: story
+        label: The story
+        type: text
+
+  - name: donations
+    label: Ledger · Donations
+    type: file
+    path: data/donations.json
+    list: true
+    fields:
+      - name: date
+        label: Date (YYYY-MM-DD)
+        type: string
+        required: true
+      - name: painting
+        label: Painting short ID
+        type: string
+      - name: amount
+        label: Amount (CAD)
+        type: number
+        required: true
+      - name: name
+        label: Name shown (full name, initials or Anonymous)
+        type: string
+      - name: method
+        label: How
+        type: select
+        options:
+          values: [Online donation, "Cash, donated by family"]
+      - name: receipt
+        label: Receipt posted
+        type: boolean
+
+  - name: costs
+    label: Ledger · Costs
+    type: file
+    path: data/costs.json
+    list: true
+    fields:
+      - name: date
+        label: Date (YYYY-MM-DD)
+        type: string
+      - name: item
+        label: What
+        type: string
+      - name: amount
+        label: Amount (CAD)
+        type: number
+      - name: paidBy
+        label: Paid by
+        type: string

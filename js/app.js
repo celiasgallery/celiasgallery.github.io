@@ -405,10 +405,14 @@
   });
   addEventListener("hashchange", route);
 
-  Promise.all([fetch("data/paintings.json").then(r => r.json()), fetch("data/ledger.json").then(r => r.json())])
-    .then(([p, l]) => {
-      paintings = arrange(p.paintings || []);
-      ledger = { donations: l.donations || [], costs: l.costs || [] };
+  /* data files are plain lists so the editor (Pages CMS) can manage them */
+  const list = x => Array.isArray(x) ? x : [];
+  const getJSON = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []);
+  const fixImg = p => ({ ...p, image: String(p.image || "").replace(/^\/+/, "") });
+  Promise.all([getJSON("data/paintings.json"), getJSON("data/donations.json"), getJSON("data/costs.json")])
+    .then(([p, d, c]) => {
+      paintings = arrange(list(p).map(fixImg));
+      ledger = { donations: list(d), costs: list(c) };
       initUpload(); route(); initDrop(); initPetals();
     })
     .catch(() => { $("view").innerHTML = `<p class="loading">The paintings couldn't load. Please refresh the page.</p>`; });
