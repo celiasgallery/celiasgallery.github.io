@@ -341,14 +341,13 @@
     });
   }
 
-  /* water-drop cursor */
+  /* arrow cursor: deep navy with a white outline, tip at the pointer, same size everywhere */
   function initDrop() {
     if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     const d = $("drop");
     document.documentElement.classList.add("has-drop");
     addEventListener("pointermove", e => {
-      d.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 3}px)`;
-      d.classList.toggle("big", !!e.target.closest("[data-art],.lb-art img"));
+      d.style.transform = `translate(${e.clientX - 4}px,${e.clientY - 2.5}px)`;
     }, { passive: true });
     document.addEventListener("pointerleave", () => d.style.opacity = 0);
     document.addEventListener("pointerenter", () => d.style.opacity = 1);

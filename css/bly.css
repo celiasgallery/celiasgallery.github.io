@@ -78,6 +78,6 @@ nav a[aria-current=page]{color:var(--deep);background:rgba(154,228,208,.45)}
 @keyframes petal{0%{transform:translate(0,-8vh) rotate(0)}25%{transform:translate(calc(22vh + var(--x)*.5),22vh) rotate(100deg)}50%{transform:translate(calc(45vh + var(--x)*.8),50vh) rotate(190deg)}75%{transform:translate(calc(68vh + var(--x)*.3),80vh) rotate(280deg)}100%{transform:translate(90vh,110vh) rotate(380deg)}}
 @media(prefers-reduced-motion:reduce){.petals{display:none}}
 
-.drop path{fill:#3F98D7;stroke:#FEEE98}
+.drop path{fill:#1F4A7A;stroke:#fff}
 .up-test{background:#fffbe0}
 .up-pick{background:#f1fcf8;color:var(--deep)}
