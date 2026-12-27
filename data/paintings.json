@@ -2,15 +2,26 @@
   {
     "id": "sea-to-sky",
     "title": "Sea to Sky, Blue Hour",
+    "image": "images/sea-to-sky.svg",
     "date": "2026-07",
     "medium": "Oil on canvas",
     "size": "60 × 75 cm",
     "price": 260,
     "status": "available",
-    "image": "images/sea-to-sky.svg",
-    "background": "Placeholder background.",
-    "story": "Placeholder story. Replace this painting with a real one through the upload page.",
     "placement": "time",
-    "series": ""
+    "background": "Placeholder background.",
+    "story": "Placeholder story. Replace this painting with a real one through the upload page."
+  },
+  {
+    "id": "A.G",
+    "title": "'ag",
+    "image": "images/IMG_3770.jpeg",
+    "date": "2026-12"
+  },
+  {
+    "id": "a.g",
+    "title": "a.g",
+    "image": "images/IMG_3770.jpeg",
+    "date": "2026.12"
   }
 ]
