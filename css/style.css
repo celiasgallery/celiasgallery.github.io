@@ -132,7 +132,7 @@ nav a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--blu
 .page h1{font:600 clamp(40px,6vw,60px)/1.05 var(--serif);margin:0 0 12px}
 .page h2{font:600 30px/1.15 var(--serif);margin:48px 0 10px}
 .lede{font:500 italic 22px/1.45 var(--serif);color:var(--soft)}
-.portrait{float:right;width:min(42%,260px);margin:0 0 16px 24px;aspect-ratio:4/5;border-radius:50% 50% 12px 12px;
+.portrait{float:right;width:min(42%,260px);margin:0 0 16px 24px;aspect-ratio:4/5;border-radius:0;
   background:linear-gradient(180deg,var(--sky2),var(--lake2));display:grid;place-items:center;text-align:center;color:var(--soft);font-family:var(--hand);font-size:22px;padding:16px}
 .howto{display:grid;gap:12px;counter-reset:s;padding:0;list-style:none}
 .howto li{position:relative;padding:16px 16px 16px 64px;background:color-mix(in srgb,var(--paper) 70%,transparent);border-radius:14px}
