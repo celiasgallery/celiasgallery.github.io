@@ -13,15 +13,48 @@
     "story": "Placeholder story. Replace this painting with a real one through the upload page."
   },
   {
-    "id": "A.G",
-    "title": "'ag",
-    "image": "images/IMG_3770.jpeg",
-    "date": "2026-12"
+    "id": "street-of-roses",
+    "title": "The Rose Corner",
+    "image": "images/street-of-roses.jpg",
+    "date": "2026-12",
+    "price": 20,
+    "status": "available",
+    "placement": "time",
+    "background": "A quiet corner: a zebra crossing, a lane running up toward the trees, and a shopfront under climbing roses.",
+    "story": "The road is already in shadow, but the roses have not noticed. Two little blue boards wait in the window, and the lane keeps going until the green takes over."
   },
   {
-    "id": "a.g",
-    "title": "a.g",
-    "image": "images/IMG_3770.jpeg",
-    "date": "2026.12"
+    "id": "wide-awake",
+    "title": "Wide Awake",
+    "image": "images/wide-awake.jpg",
+    "date": "2026-12",
+    "price": 75,
+    "status": "available",
+    "placement": "time",
+    "background": "An abstract work: two blue eyes among bright blocks of colour, crossing lines and small white circles.",
+    "story": "One eye at the top, one at the bottom, and neither is sleeping. Between them everything is moving: an orange sun, a pink flower, a blue curl, a road of green."
+  },
+  {
+    "id": "houses-by-the-water",
+    "title": "Houses by the Water",
+    "image": "images/houses-by-the-water.jpg",
+    "date": "2026-12",
+    "price": 100,
+    "status": "available",
+    "placement": "time",
+    "background": "Three small houses on a bank, with autumn trees behind them and their reflections below.",
+    "story": "The houses stand still and the water does not. Look down and the same walls come apart into loose strokes of white, orange and blue."
+  },
+  {
+    "id": "blue-and-gold",
+    "title": "Blue and Gold, Pieced Together",
+    "image": "images/blue-and-gold.jpg",
+    "date": "2026-12",
+    "price": 200,
+    "status": "available",
+    "placement": "time",
+    "background": "A still life with a glass bottle, grapes and draped cloth, built from watercolour, pencil, pastel and torn paper.",
+    "story": "One table, seen many ways. Some grapes shine, some are only pencil, and one corner is torn paper with words still on it. Every patch is different, and together they hold.",
+    "medium": "Mixed media"
   }
 ]

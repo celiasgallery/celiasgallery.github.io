@@ -263,7 +263,7 @@
         $("strip-dots").querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", i === best));
         cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
         const p = paintings[best];
-        cap.innerHTML = `<p class="lb-date">${esc(when(p.date))}</p><h3>${esc(p.title)}</h3><p>${esc(p.medium)} · ${p.status === "sold" ? '<span class="sold">Sold</span>' : esc(money(p.price))}</p>`;
+        cap.innerHTML = `<p class="lb-date">${esc(when(p.date))}</p><h3>${esc(p.title)}</h3><p>${p.medium ? esc(p.medium) + " · " : ""}${p.status === "sold" ? '<span class="sold">Sold</span>' : esc(money(p.price))}</p>`;
         const y = String(p.date).slice(0, 4);
         $("strip-years").querySelectorAll("button").forEach(b => b.toggleAttribute("aria-pressed", b.dataset.year === y));
       }
@@ -348,7 +348,7 @@
     const d = $("drop");
     document.documentElement.classList.add("has-drop");
     addEventListener("pointermove", e => {
-      d.style.transform = `translate(${e.clientX - 4}px,${e.clientY - 2.5}px)`;
+      d.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`;
     }, { passive: true });
     document.addEventListener("pointerleave", () => d.style.opacity = 0);
     document.addEventListener("pointerenter", () => d.style.opacity = 1);

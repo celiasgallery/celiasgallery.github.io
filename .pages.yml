@@ -30,7 +30,7 @@ content:
         label: Medium
         type: select
         options:
-          values: [Pencil on paper, Watercolour, Oil on canvas, Other]
+          values: [Pencil on paper, Watercolour, Oil on canvas, Acrylic on canvas, Mixed media, Other]
       - name: size
         label: Size
         type: string

@@ -157,7 +157,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 
 
 /* water-drop cursor (desktop only) */
-.drop{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;width:32px;height:32px}
+.drop{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;width:23px;height:23px}
 .drop path{fill:#1F4A7A;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 @media(hover:hover) and (pointer:fine){
   html.has-drop,html.has-drop *{cursor:none!important}
