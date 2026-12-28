@@ -186,10 +186,11 @@
       <ol class="howto">
         <li>Pick a painting and press <b>Buy this painting</b>.</li>
         <li>Choose how your name appears on the ledger: full name, initials, or anonymous. The amount and date are always public.</li>
-        <li>Contact us to arrange payment. Cash or e-Transfer, whichever is easier for you.</li>
-        <li>We donate 80% to BC Children's Hospital Foundation, post the receipt on the ledger, and ship or hand-deliver the painting. Sold paintings stay on the site with a small blue dot.</li>
+        <li>Send us your email from the Buy box, and we'll write back to arrange payment. Cash or e-Transfer, whichever is easier for you.</li>
+        <li>We donate 80% to BC Children's Hospital Foundation, post the receipt on the ledger, and arrange pickup, delivery or shipping with you. Sold paintings stay on the site with a small blue dot.</li>
       </ol>
-      
+      <h2>Shipping &amp; Pickup</h2>
+      <p>Local pickup and delivery are available in Metro Vancouver. For other locations, please contact us before purchasing. Shipping costs are quoted separately.</p>
     </article>`;
   }
 
