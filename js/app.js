@@ -48,6 +48,47 @@
     img.onerror = done; img.src = p.image; setTimeout(done, 6000);
   });
 
+  /* the wall fits one screen: try every row count, keep the one with the biggest paintings */
+  function layoutWall() {
+    const hang = $("wall-hang"); if (!hang) return;
+    const small = innerWidth <= 600;
+    const fp = small ? 4 : 8, mp = small ? 6 : 12, gx = small ? 12 : 28, gy = small ? 14 : 22, labelH = 26;
+    const e = 2 * (fp + mp), v = 2 * (fp + mp) + labelH;
+    const wall = hang.closest(".wall"), bar = document.querySelector(".bar");
+    const cs = getComputedStyle(wall);
+    const padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const W = hang.clientWidth;
+    const H = innerHeight - (bar ? bar.offsetHeight : 0) - padV - 24;
+    const list = wallRows().flat();
+    if (!list.length || W <= 0) { hang.innerHTML = ""; return; }
+    const n = list.length, ar = list.map(p => p.ar || 1);
+    const rowH = (i, j) => { let t = 0; for (let x = i; x < j; x++) t += ar[x]; return (W - (j - i - 1) * gx - (j - i) * e) / t; };
+    let best = null;
+    for (let k = 1; k <= n; k++) {
+      /* dp[j][i]: best smallest-row height for the first i works in j rows */
+      const dp = Array.from({ length: k + 1 }, () => Array(n + 1).fill(-Infinity)), cut = dp.map(r => r.map(() => 0));
+      dp[0][0] = Infinity;
+      for (let j = 1; j <= k; j++) for (let i = j; i <= n; i++) for (let m = j - 1; m < i; m++) {
+        const val = Math.min(dp[j - 1][m], rowH(m, i));
+        if (val > dp[j][i]) { dp[j][i] = val; cut[j][i] = m; }
+      }
+      const hH = (H - (k - 1) * gy - k * v) / k;
+      const h = Math.min(dp[k][n], hH, small ? 360 : 380);
+      if (!best || h > best.h + 0.5) {
+        const rows = []; let i = n;
+        for (let j = k; j > 0; j--) { const m = cut[j][i]; rows.unshift(list.slice(m, i)); i = m; }
+        best = { h, rows };
+      }
+    }
+    const h = Math.max(40, Math.floor(best.h));
+    hang.style.cssText = `--fp:${fp}px;--mp:${mp}px;gap:${gy}px`;
+    hang.innerHTML = best.rows.map(r => `<div class="hung-row" style="gap:${gx}px">${r.map(p => `<a class="hung" href="#p-${esc(p.id)}" data-art>
+      <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false" style="height:${h}px;width:${Math.round(h * (p.ar || 1))}px"></div></div>
+      <span class="tag-label" style="max-width:${Math.max(80, Math.round(h * (p.ar || 1)) + e)}px">${esc(p.title)}${p.status === "sold" ? ' <i class="dot" aria-label="sold"></i>' : ""}</span></a>`).join("")}</div>`).join("");
+  }
+  let wallTimer = 0;
+  addEventListener("resize", () => { clearTimeout(wallTimer); wallTimer = setTimeout(layoutWall, 120); });
+
   function home() {
     const years = {};
     paintings.forEach((p, i) => (years[String(p.date).slice(0, 4)] ??= []).push(i));
@@ -68,9 +109,7 @@
       </div>
       <section class="wall-wrap" aria-label="All works on one wall">
         <div class="wall">
-          <div class="wall-hang">${wallRows().map(row => `<div class="hung-row${row.length === 1 ? " solo" : ""}">${row.map(p => `<a class="hung" href="#p-${esc(p.id)}" data-art style="--ar:${p.ar || 1}">
-            <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false"></div></div>
-            <span class="tag-label">${esc(p.title)}${p.status === "sold" ? ' <i class="dot" aria-label="sold"></i>' : ""}</span></a>`).join("")}</div>`).join("")}</div>
+          <div class="wall-hang" id="wall-hang"></div>
         </div>
       </section>
       <section class="strip-wrap" aria-label="Browse paintings">
@@ -138,7 +177,6 @@
     return `<article class="page">
       <h1>About Celia</h1>
       <p class="lede">Celia is a Vancouver painter. She works in pencil, watercolour and oil, and paints the light, water and mountains of the West Coast.</p>
-      <div class="portrait">a photo of Celia goes here</div>
       <p>Her work moves between quiet pencil studies and large oil landscapes. She paints mostly from life and from her own walks around Stanley Park, the North Shore and the Sea to Sky coast.</p>
       <p>Celia is still a student. Most of these works were painted after school and on weekends.</p>
       <p class="small">Sample text. Celia can rewrite this in her own words.</p>
@@ -226,7 +264,7 @@
         view.innerHTML = page === "about" ? about() : page === "ledger" ? ledgerView() : home();
         labelTable();
         stripIdx = -1;
-        if (page === "home") initStrip();
+        if (page === "home") { layoutWall(); initStrip(); }
       }
       view.dataset.page = page;
       if (!h.startsWith("p-")) scrollTo(0, 0);

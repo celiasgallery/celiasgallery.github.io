@@ -132,7 +132,7 @@ nav a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--blu
 .page h1{font:600 clamp(40px,6vw,60px)/1.05 var(--serif);margin:0 0 12px}
 .page h2{font:600 30px/1.15 var(--serif);margin:48px 0 10px}
 .lede{font:500 italic 22px/1.45 var(--serif);color:var(--soft)}
-.portrait{float:right;width:min(42%,260px);margin:0 0 16px 24px;aspect-ratio:4/5;border-radius:0;
+.portrait{display:none;float:right;width:min(42%,260px);margin:0 0 16px 24px;aspect-ratio:4/5;border-radius:0;
   background:linear-gradient(180deg,var(--sky2),var(--lake2));display:grid;place-items:center;text-align:center;color:var(--soft);font-family:var(--hand);font-size:22px;padding:16px}
 .howto{display:grid;gap:12px;counter-reset:s;padding:0;list-style:none}
 .howto li{position:relative;padding:16px 16px 16px 64px;background:color-mix(in srgb,var(--paper) 70%,transparent);border-radius:14px}
@@ -309,24 +309,20 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 
 /* the wall: every work hung together, salon style */
 .wall-wrap{padding:8px 16px 24px}
-.wall{position:relative;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(14px,4vw,56px) clamp(32px,5vw,56px);
+.wall{position:relative;max-width:1240px;margin:0 auto;padding:34px clamp(12px,3vw,40px) 18px;
   background:linear-gradient(180deg,rgba(255,253,236,.92),rgba(234,251,246,.92));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -40px 60px -40px rgba(15,76,100,.12),0 30px 60px -40px rgba(15,76,100,.35)}
-.wall::before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:linear-gradient(90deg,rgba(15,76,100,.15),rgba(15,76,100,.3),rgba(15,76,100,.15))}
-.wall-hang{display:flex;flex-direction:column;align-items:center;gap:clamp(26px,4.4vw,52px)}
-.hung-row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3.4vw,40px);width:100%;max-width:860px}
-.hung-row.solo{max-width:460px}
-.hung{--fp:8px;--mp:clamp(8px,1.4vw,16px);flex:var(--ar,1) 1 calc(2 * (var(--fp) + var(--mp)));min-width:0;display:flex;flex-direction:column;align-items:stretch;text-decoration:none;color:inherit;position:relative}
+.wall::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:linear-gradient(90deg,rgba(15,76,100,.15),rgba(15,76,100,.3),rgba(15,76,100,.15))}
+.wall-hang{display:flex;flex-direction:column;align-items:center}
+.hung-row{display:flex;justify-content:center;align-items:flex-end;width:100%}
+.hung{flex:none;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;position:relative}
 .hung .frame{position:relative;padding:var(--fp);background:linear-gradient(145deg,#ffffff,#eef3f7);border-radius:0;
   box-shadow:0 1px 1px rgba(15,76,100,.08),0 10px 18px -10px rgba(15,76,100,.3),0 26px 40px -26px rgba(15,76,100,.4);transition:transform .35s ease,box-shadow .35s ease}
 .hung .mat{padding:var(--mp)}
-.hung img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,1);object-fit:contain}
+.hung img{display:block;max-width:none;object-fit:contain}
 .hung:hover .frame,.hung:focus-visible .frame{transform:translateY(-3px);box-shadow:0 1px 1px rgba(15,76,100,.08),0 16px 26px -12px rgba(15,76,100,.35),0 36px 50px -30px rgba(15,76,100,.45)}
-.tag-label{align-self:center;justify-content:center;margin-top:10px;font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:6px;max-width:28ch;text-align:center}
-.tag-label .dot{width:8px;height:8px;border-radius:50%;background:var(--dot);display:inline-block}
-@media(max-width:600px){
-  .hung{--fp:4px;--mp:6px}
-}
+.tag-label{display:block;height:26px;margin:0;padding-top:7px;font-size:13px;line-height:19px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag-label .dot{width:8px;height:8px;border-radius:50%;background:var(--dot);display:inline-block;margin-left:4px;vertical-align:middle}
 
 /* frames follow the painting: tall works get tall frames */
 .slide,.sl-art{--mp:clamp(14px,2.4vw,26px)}
