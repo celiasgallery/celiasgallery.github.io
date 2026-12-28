@@ -1,18 +1,5 @@
 [
   {
-    "id": "sea-to-sky",
-    "title": "Sea to Sky, Blue Hour",
-    "image": "images/sea-to-sky.svg",
-    "date": "2026-07",
-    "medium": "Oil on canvas",
-    "size": "60 × 75 cm",
-    "price": 260,
-    "status": "available",
-    "placement": "time",
-    "background": "Placeholder background.",
-    "story": "Placeholder story. Replace this painting with a real one through the upload page."
-  },
-  {
     "id": "street-of-roses",
     "title": "The Rose Corner",
     "image": "images/street-of-roses.jpg",
