@@ -4,7 +4,7 @@
     "title": "The Rose Corner",
     "image": "images/street-of-roses.jpg",
     "date": "2026-12",
-    "price": 20,
+    "price": 45,
     "status": "available",
     "placement": "time",
     "background": "A quiet corner: a zebra crossing, a lane running up toward the trees, and a shopfront under climbing roses.",
@@ -43,5 +43,16 @@
     "background": "A still life with a glass bottle, grapes and draped cloth, built from watercolour, pencil, pastel and torn paper.",
     "story": "One table, seen many ways. Some grapes shine, some are only pencil, and one corner is torn paper with words still on it. Every patch is different, and together they hold.",
     "medium": "Mixed media"
+  },
+  {
+    "id": "blue-hydrangeas",
+    "title": "Blue Hydrangeas, All at Once",
+    "image": "images/blue-hydrangeas.jpg",
+    "date": "2026-12",
+    "price": 600,
+    "status": "sold",
+    "placement": "time",
+    "background": "Heads of blue and violet hydrangea among broad green leaves, under a bright sky.",
+    "story": "No single flower gets to be the star here. Hundreds of small petals crowd into each round head, and the leaves push in wherever they find room, all of it leaning toward the light."
   }
 ]

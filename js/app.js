@@ -94,7 +94,7 @@
   }
 
   function slide(p, i) {
-    const right = p.status === "sold" ? `<span class="sold">Sold</span>` : `Price <b>${esc(money(p.price))}</b>`;
+    const right = p.status === "sold" ? `<span class="sold">Sold</span> · ${esc(money(p.price))}` : `Price <b>${esc(money(p.price))}</b>`;
     return `<article class="sl l${i % 3}">
       <div class="sl-in">
         <a class="sl-art card" href="#p-${esc(p.id)}" data-art><div class="frame" style="--ar:${p.ar || 1}"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div></div></a>
@@ -126,7 +126,7 @@
 
   function card(i, n) {
     const p = paintings[i];
-    const right = p.status === "sold" ? `<span class="sold">Sold</span>` : `<span class="price">${money(p.price)}</span>`;
+    const right = p.status === "sold" ? `<span class="sold">Sold · ${money(p.price)}</span>` : `<span class="price">${money(p.price)}</span>`;
     return `<a class="card" href="#p-${esc(p.id)}" data-art style="--d:${(n * 1.3) % 5}s">
       <div class="frame"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div>
       <div class="ripple"></div>
@@ -202,7 +202,7 @@
     $("lb-date").textContent = when(p.date);
     $("lb-title").textContent = p.title;
     $("lb-meta").textContent = [p.medium, p.size].filter(Boolean).join(" · ");
-    $("lb-price").innerHTML = p.status === "sold" ? `<span class="sold">Sold · thank you for helping</span>` : `Price <b>${esc(money(p.price))}</b>`;
+    $("lb-price").innerHTML = p.status === "sold" ? `<span class="sold">Sold · ${esc(money(p.price))}</span>` : `Price <b>${esc(money(p.price))}</b>`;
     $("lb-bg").textContent = p.background;
     $("lb-story").textContent = p.story;
     $("lb-action").innerHTML = p.status === "sold" ? "" : `<button class="btn" id="buy-open">Buy this painting</button>`;
@@ -287,7 +287,7 @@
         $("strip-dots").querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", i === best));
         cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
         const p = paintings[best];
-        cap.innerHTML = `<p class="lb-date">${esc(when(p.date))}</p><h3>${esc(p.title)}</h3><p>${p.medium ? esc(p.medium) + " · " : ""}${p.status === "sold" ? '<span class="sold">Sold</span>' : esc(money(p.price))}</p>`;
+        cap.innerHTML = `<p class="lb-date">${esc(when(p.date))}</p><h3>${esc(p.title)}</h3><p>${p.medium ? esc(p.medium) + " · " : ""}${p.status === "sold" ? '<span class="sold">Sold</span> · ' + esc(money(p.price)) : esc(money(p.price))}</p>`;
         const y = String(p.date).slice(0, 4);
         $("strip-years").querySelectorAll("button").forEach(b => b.toggleAttribute("aria-pressed", b.dataset.year === y));
       }
