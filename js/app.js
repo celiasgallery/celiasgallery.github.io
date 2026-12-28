@@ -47,8 +47,15 @@
         ${mountains}
       </section>
       <div class="wrap">
-        <p class="intro">Works from ${esc(first)} to today, shown in the order they were painted. Swipe or drag to browse, and open any work to read its story.</p>
+        <p class="intro">Works from ${esc(first)} to today. Open any work to read its story.</p>
       </div>
+      <section class="wall-wrap" aria-label="All works on one wall">
+        <div class="wall">
+          <div class="wall-hang">${paintings.map((p, i) => `<a class="hung s${[0, 1, 2, 1, 0, 2, 1][i % 7]}" href="#p-${esc(p.id)}" data-art>
+            <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" draggable="false"></div></div>
+            <span class="tag-label">${esc(p.title)}${p.status === "sold" ? ' <i class="dot" aria-label="sold"></i>' : ""}</span></a>`).join("")}</div>
+        </div>
+      </section>
       <section class="strip-wrap" aria-label="Browse paintings">
         <div class="strip" id="strip" tabindex="0">${paintings.map((p, i) => `<a class="slide" href="#p-${esc(p.id)}" data-art data-i="${i}" draggable="false">
           <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false"></div></div></a>`).join("")}</div>
