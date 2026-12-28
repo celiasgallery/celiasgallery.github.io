@@ -3,7 +3,8 @@
 {
   const SITE = {
     donateUrl: "",          // BC Children's Hospital Foundation donation page, added before launch
-    contactEmail: "celiasgallery66@gmail.com", // buy requests are emailed here (FormSubmit)
+    contactEmail: "celiasgallery66@gmail.com", // shown to buyers
+    formId: "84e6424260a51938d280d3adab506f49", // FormSubmit alias for the gallery inbox
     currency: "CAD"
   };
 
@@ -296,7 +297,7 @@
     if ($("buy-honey").value) { st.textContent = "Thank you. Your request has been sent."; st.classList.add("ok"); return; }
     btn.disabled = true; st.textContent = "Sending…";
     try {
-      const r = await fetch("https://formsubmit.co/ajax/" + SITE.contactEmail, {
+      const r = await fetch("https://formsubmit.co/ajax/" + (SITE.formId || SITE.contactEmail), {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
