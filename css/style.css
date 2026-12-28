@@ -333,3 +333,12 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .slide .frame,.sl-art .frame{width:min(100%,calc(var(--h) * var(--ar,1) + 2 * (var(--mp) + 10px)));margin-inline:auto}
 .slide .frame img,.sl-art .frame img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:var(--ar,1)}
 @media(max-width:600px){.slide,.sl-art{--mp:12px}.slide{--h:38vh}}
+
+/* buy request form */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.buy-card .field textarea{font:16px var(--sans);padding:12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);width:100%}
+#buy-send{margin-top:12px}
+#buy-send:disabled{opacity:.6}
+.buy-status{margin:8px 0 4px;font-size:14px;min-height:1em}
+.buy-status.ok{color:var(--deep)}
+.buy-status.bad{color:#b23a2a}

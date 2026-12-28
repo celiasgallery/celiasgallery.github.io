@@ -3,7 +3,7 @@
 {
   const SITE = {
     donateUrl: "",          // BC Children's Hospital Foundation donation page, added before launch
-    contactEmail: "",       // where buyers send their receipt, added before launch
+    contactEmail: "celiasgallery66@gmail.com", // buy requests are emailed here (FormSubmit)
     currency: "CAD"
   };
 
@@ -283,7 +283,37 @@
     const mode = $("show-initials").checked ? "initials" : $("show-anon").checked ? "anon" : "full";
     const shown = mode === "anon" || !name ? "Anonymous" : mode === "initials" ? initials(name) : name;
     $("buy-preview").textContent = shown;
-    $("buy-note").textContent = `Hi Celia, I'd like to buy "${p.title}" (${money(p.price)}). How can I pay?\nName on the ledger: ${shown}\nName for delivery: ${name || "(your name)"}`;
+    return { name, mode, shown, p };
+  }
+  async function sendBuy() {
+    const st = $("buy-status"), btn = $("buy-send");
+    const { name, mode, shown, p } = updateNote() || {};
+    if (!p) return;
+    const email = $("buy-email").value.trim();
+    st.className = "buy-status";
+    if (!$("buy-email").checkValidity() || !email) { st.textContent = "Please add an email address we can reply to."; st.classList.add("bad"); $("buy-email").focus(); return; }
+    if ($("buy-honey").value) { st.textContent = "Thank you. Your request has been sent."; st.classList.add("ok"); return; }
+    btn.disabled = true; st.textContent = "Sending…";
+    try {
+      const r = await fetch("https://formsubmit.co/ajax/" + SITE.contactEmail, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: `Buy request: ${p.title}`, _template: "table", _honey: "",
+          painting: p.title, price: money(p.price),
+          name: name || "(not given)", email, ledger_name: shown,
+          ledger_choice: { full: "Full name", initials: "Initials only", anon: "Anonymous" }[mode],
+          message: $("buy-msg").value.trim()
+        })
+      });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || String(out.success) !== "true") throw new Error("send");
+      st.textContent = "Thank you. Your request reached Celia's family, and we'll email you soon."; st.classList.add("ok");
+      btn.textContent = "Sent";
+    } catch {
+      st.innerHTML = `This didn't go through. Please email us at <b>${esc(SITE.contactEmail)}</b>.`; st.classList.add("bad");
+      btn.disabled = false;
+    }
   }
   function openBuy() {
     const p = paintings[current]; if (!p) return;
@@ -291,6 +321,8 @@
     const wrap = $("donate-link-wrap");
     if (SITE.donateUrl) { wrap.innerHTML = `<a class="btn" href="${esc(SITE.donateUrl)}" target="_blank" rel="noopener">Open the donation page</a>`; }
     if (SITE.contactEmail) $("contact-email").textContent = SITE.contactEmail;
+    $("buy-status").textContent = ""; $("buy-status").className = "buy-status";
+    $("buy-send").disabled = false; $("buy-send").textContent = "Send to Celia's family";
     updateNote();
     $("buy").hidden = false; $("buy-name").focus();
   }
@@ -451,13 +483,8 @@
   $("lb-next").addEventListener("click", () => current < paintings.length - 1 && go("p-" + paintings[current + 1].id));
   $("buy-close").addEventListener("click", () => { $("buy").hidden = true; });
   $("buy").addEventListener("click", e => { if (e.target.id === "buy") $("buy").hidden = true; });
-  $("buy-form").addEventListener("submit", e => e.preventDefault());
+  $("buy-form").addEventListener("submit", e => { e.preventDefault(); sendBuy(); });
   $("buy-form").addEventListener("input", updateNote);
-  $("buy-copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("buy-note").textContent); $("buy-copy").textContent = "Copied"; }
-    catch { $("buy-copy").textContent = "Select the text above to copy"; }
-    setTimeout(() => $("buy-copy").textContent = "Copy this note", 2200);
-  });
   addEventListener("keydown", e => {
     if (e.key === "Escape") { if (!$("buy").hidden) $("buy").hidden = true; else if (current >= 0) go(""); }
     if (current >= 0 && $("buy").hidden) {

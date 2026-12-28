@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261228b">
-<link rel="stylesheet" href="css/bly.css?v=20261228b">
+<link rel="stylesheet" href="css/style.css?v=20261228c">
+<link rel="stylesheet" href="css/bly.css?v=20261228c">
 </head>
 <body>
 <header class="bar">
@@ -95,11 +95,15 @@
         <p class="small">It will show as: <b id="buy-preview">Anonymous</b></p>
       </li>
       <li>
-        <strong>Contact us to arrange payment, and include this note. Cash or e-Transfer both work.</strong>
-        <span class="small">Email: <span id="contact-email">to be added</span></span>
+        <strong>Send us your details, and we'll email you to arrange payment. Cash or e-Transfer both work.</strong>
+        <label class="field">Your email<input type="email" id="buy-email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="field">Message (optional)<textarea id="buy-msg" rows="3" placeholder="How you'd like to pay, pickup or shipping, any question"></textarea></label>
+        <input type="text" id="buy-honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn" id="buy-send">Send to Celia's family</button>
+        <span class="small">Your details go to the family by email, through FormSubmit.</span>
+        <p class="buy-status" id="buy-status" aria-live="polite"></p>
+        <span class="small">Or write to us directly: <span id="contact-email"></span></span>
         <span class="small" id="donate-link-wrap"></span>
-        <pre class="note-box" id="buy-note"></pre>
-        <button type="button" class="btn-ghost" id="buy-copy">Copy this note</button>
       </li>
       <li>
         <strong>We donate 80% to BC Children's Hospital Foundation.</strong>
@@ -120,7 +124,7 @@
   <svg viewBox="0 0 32 32" width="23" height="23"><path d="M4 3.5C3.6 2.3 4.8 1.4 5.9 2L27 13.5C28.3 14.2 28 16 26.6 16.3L18 18.2L13.6 26.2C12.9 27.5 11 27.2 10.7 25.8Z"/></svg>
 </div>
 
-<script src="js/app.js?v=20261228b"></script>
+<script src="js/app.js?v=20261228c"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
