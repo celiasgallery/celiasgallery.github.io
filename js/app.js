@@ -31,6 +31,23 @@
     <path class="ripple-line r3" d="M520 208 q30 -3 60 0 t60 0 M240 199 q22 -2 45 0 t45 0 M700 219 q20 -2 40 0 t40 0 M1120 222 q25 -2 50 0 t50 0"/>
   </svg>`;
 
+  /* two works per row, one wide and one tall, mirrored row by row */
+  function wallRows() {
+    const wide = paintings.filter(p => (p.ar || 1) >= 1), tall = paintings.filter(p => (p.ar || 1) < 1);
+    const rows = [];
+    while (wide.length && tall.length) rows.push([wide.shift(), tall.shift()]);
+    const rest = wide.concat(tall);
+    while (rest.length) rows.push(rest.splice(0, 2));
+    return rows.map((r, i) => i % 2 ? r.reverse() : r);
+  }
+
+  /* each frame takes the shape of its painting */
+  const measure = p => new Promise(done => {
+    const img = new Image();
+    img.onload = () => { p.ar = +(img.naturalWidth / img.naturalHeight).toFixed(3); done(); };
+    img.onerror = done; img.src = p.image; setTimeout(done, 6000);
+  });
+
   function home() {
     const years = {};
     paintings.forEach((p, i) => (years[String(p.date).slice(0, 4)] ??= []).push(i));
@@ -51,14 +68,14 @@
       </div>
       <section class="wall-wrap" aria-label="All works on one wall">
         <div class="wall">
-          <div class="wall-hang">${paintings.map((p, i) => `<a class="hung s${[0, 1, 2, 1, 0, 2, 1][i % 7]}" href="#p-${esc(p.id)}" data-art>
-            <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" draggable="false"></div></div>
-            <span class="tag-label">${esc(p.title)}${p.status === "sold" ? ' <i class="dot" aria-label="sold"></i>' : ""}</span></a>`).join("")}</div>
+          <div class="wall-hang">${wallRows().map(row => `<div class="hung-row${row.length === 1 ? " solo" : ""}">${row.map(p => `<a class="hung" href="#p-${esc(p.id)}" data-art style="--ar:${p.ar || 1}">
+            <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false"></div></div>
+            <span class="tag-label">${esc(p.title)}${p.status === "sold" ? ' <i class="dot" aria-label="sold"></i>' : ""}</span></a>`).join("")}</div>`).join("")}</div>
         </div>
       </section>
       <section class="strip-wrap" aria-label="Browse paintings">
         <div class="strip" id="strip" tabindex="0">${paintings.map((p, i) => `<a class="slide" href="#p-${esc(p.id)}" data-art data-i="${i}" draggable="false">
-          <div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false"></div></div></a>`).join("")}</div>
+          <div class="frame" style="--ar:${p.ar || 1}"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" draggable="false"></div></div></a>`).join("")}</div>
         <div class="dots" id="strip-dots" aria-hidden="true">${paintings.map(() => "<i></i>").join("")}</div>
         <div class="strip-cap" id="strip-cap" aria-live="polite"></div>
         <div class="strip-nav">
@@ -80,7 +97,7 @@
     const right = p.status === "sold" ? `<span class="sold">Sold</span>` : `Price <b>${esc(money(p.price))}</b>`;
     return `<article class="sl l${i % 3}">
       <div class="sl-in">
-        <a class="sl-art card" href="#p-${esc(p.id)}" data-art><div class="frame"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div></div></a>
+        <a class="sl-art card" href="#p-${esc(p.id)}" data-art><div class="frame" style="--ar:${p.ar || 1}"><div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div></div></a>
         <div class="sl-words">
           <p class="lb-date">${esc(when(p.date))}</p>
           ${p.series ? `<p class="series">Series · ${esc(p.series)}</p>` : ""}
@@ -417,8 +434,9 @@
   const getJSON = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []);
   const fixImg = p => ({ ...p, image: String(p.image || "").replace(/^\/+/, "") });
   Promise.all([getJSON("data/paintings.json"), getJSON("data/donations.json"), getJSON("data/costs.json")])
-    .then(([p, d, c]) => {
+    .then(async ([p, d, c]) => {
       paintings = arrange(list(p).map(fixImg));
+      await Promise.all(paintings.map(measure));
       ledger = { donations: list(d), costs: list(c) };
       initUpload(); route(); initDrop(); initPetals();
     })
